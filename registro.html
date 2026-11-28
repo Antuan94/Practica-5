@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro · The Chosen</title>
+  <meta name="description" content="Crea tu cuenta para acceder a la comunidad de The Chosen.">
+  <meta name="theme-color" content="#151218">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="contenedor header-contenido">
+      <a class="logo" href="registro.html" aria-label="The Chosen - inicio">
+        <span class="logo-marca" aria-hidden="true"></span>
+        <span class="logo-texto">The Chosen<small>Comunidad</small></span>
+      </a>
+      <nav class="nav-principal" aria-label="Principal">
+        <a href="registro.html" aria-current="page">Registro</a>
+        <a href="login.html">Iniciar sesión</a>
+        <a class="icono-usuario" href="login.html" aria-label="Acceder a tu cuenta">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="auth-main" style="background-image: url('assets/img/portada.jpg');">
+    <div class="contenedor auth-layout">
+      <section class="auth-intro" aria-labelledby="intro-registro">
+        <p class="panel-label">Comunidad · Registro</p>
+        <h1 id="intro-registro">Únete a la historia, <em>panel a panel</em>.</h1>
+        <p>Crea tu cuenta para formar parte de la comunidad de The Chosen y acceder a contenidos exclusivos.</p>
+        <p class="cita">"Ven y mira." — Una invitación a ser parte de algo más grande.</p>
+      </section>
+
+      <section class="auth-card" aria-labelledby="titulo-registro">
+        <h2 id="titulo-registro">Crear cuenta</h2>
+        <p class="subtitulo">Completa tus datos para registrarte. Los campos marcados son obligatorios.</p>
+
+        <div id="feedback-registro" class="feedback-form" role="status" aria-live="polite"></div>
+
+        <form id="form-registro" class="form-auth" novalidate>
+          <div class="form-grid">
+            <div class="campo">
+              <label for="nombre">Nombre <span aria-hidden="true">*</span></label>
+              <div class="input-wrap con-icono">
+                <i class="fa-solid fa-user icono-input" aria-hidden="true"></i>
+                <input type="text" id="nombre" name="nombre" autocomplete="given-name" required aria-required="true" aria-describedby="error-nombre" placeholder="Tu nombre">
+              </div>
+              <p class="mensaje-error" id="error-nombre"></p>
+            </div>
+
+            <div class="campo">
+              <label for="apellidos">Apellidos <span aria-hidden="true">*</span></label>
+              <div class="input-wrap con-icono">
+                <i class="fa-solid fa-user-tag icono-input" aria-hidden="true"></i>
+                <input type="text" id="apellidos" name="apellidos" autocomplete="family-name" required aria-required="true" aria-describedby="error-apellidos" placeholder="Tus apellidos">
+              </div>
+              <p class="mensaje-error" id="error-apellidos"></p>
+            </div>
+
+            <div class="campo campo--full">
+              <label for="email-registro">Correo electrónico <span aria-hidden="true">*</span></label>
+              <div class="input-wrap con-icono">
+                <i class="fa-solid fa-envelope icono-input" aria-hidden="true"></i>
+                <input type="email" id="email-registro" name="email" autocomplete="email" required aria-required="true" aria-describedby="error-email-registro ayuda-email" placeholder="tu@correo.com">
+              </div>
+              <p class="ayuda" id="ayuda-email">Será tu identificador para iniciar sesión.</p>
+              <p class="mensaje-error" id="error-email-registro"></p>
+            </div>
+
+            <div class="campo">
+              <label for="password-registro">Contraseña <span aria-hidden="true">*</span></label>
+              <div class="input-wrap con-icono con-toggle">
+                <i class="fa-solid fa-lock icono-input" aria-hidden="true"></i>
+                <input type="password" id="password-registro" name="password" autocomplete="new-password" required aria-required="true" aria-describedby="error-password-registro ayuda-password" placeholder="Mínimo 8 caracteres">
+                <button type="button" class="toggle-password" data-target="password-registro" aria-label="Mostrar contraseña" aria-pressed="false">
+                  <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p class="ayuda" id="ayuda-password">Usa al menos 8 caracteres.</p>
+              <p class="mensaje-error" id="error-password-registro"></p>
+            </div>
+
+            <div class="campo">
+              <label for="password-confirmar">Repetir contraseña <span aria-hidden="true">*</span></label>
+              <div class="input-wrap con-icono con-toggle">
+                <i class="fa-solid fa-lock icono-input" aria-hidden="true"></i>
+                <input type="password" id="password-confirmar" name="passwordConfirm" autocomplete="new-password" required aria-required="true" aria-describedby="error-password-confirmar" placeholder="Repite la contraseña">
+                <button type="button" class="toggle-password" data-target="password-confirmar" aria-label="Mostrar contraseña" aria-pressed="false">
+                  <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p class="mensaje-error" id="error-password-confirmar"></p>
+            </div>
+
+            <div class="campo">
+              <label for="fecha-nacimiento">Fecha de nacimiento <span aria-hidden="true">*</span></label>
+              <div class="input-wrap con-icono">
+                <i class="fa-solid fa-calendar-days icono-input" aria-hidden="true"></i>
+                <input type="date" id="fecha-nacimiento" name="fechaNacimiento" required aria-required="true" aria-describedby="error-fecha-nacimiento">
+              </div>
+              <p class="mensaje-error" id="error-fecha-nacimiento"></p>
+            </div>
+
+            <div class="campo">
+              <label for="telefono">Teléfono <span class="campo-opcional">(opcional)</span></label>
+              <div class="input-wrap con-icono">
+                <i class="fa-solid fa-phone icono-input" aria-hidden="true"></i>
+                <input type="tel" id="telefono" name="telefono" autocomplete="tel" aria-describedby="error-telefono" placeholder="+34 600 000 000">
+              </div>
+              <p class="mensaje-error" id="error-telefono"></p>
+            </div>
+
+            <div class="campo campo--full">
+              <label for="direccion">Dirección postal <span aria-hidden="true">*</span></label>
+              <div class="input-wrap con-icono">
+                <i class="fa-solid fa-location-dot icono-input" aria-hidden="true"></i>
+                <input type="text" id="direccion" name="direccion" autocomplete="street-address" required aria-required="true" aria-describedby="error-direccion" placeholder="Calle, número, ciudad, código postal">
+              </div>
+              <p class="mensaje-error" id="error-direccion"></p>
+            </div>
+          </div>
+
+          <div class="campo campo--full">
+            <label class="campo-check" for="acepta-privacidad">
+              <input type="checkbox" id="acepta-privacidad" name="aceptaPrivacidad" required aria-required="true" aria-describedby="error-acepta-privacidad">
+              <span>He leído y acepto el <a href="#" target="_blank" rel="noopener">aviso legal y la política de privacidad</a>. Consiento el tratamiento de mis datos personales para la gestión de mi cuenta, conforme al RGPD y la LOPDGDD. <span aria-hidden="true">*</span></span>
+            </label>
+            <p class="mensaje-error" id="error-acepta-privacidad"></p>
+          </div>
+
+          <button type="submit" class="boton boton-primario">
+            <i class="fa-solid fa-user-plus" aria-hidden="true"></i> Crear cuenta
+          </button>
+        </form>
+
+        <p class="auth-alt">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="contenedor footer-contenido">
+      <div class="footer-brand">
+        <a class="logo" href="registro.html" aria-label="The Chosen">
+          <span class="logo-marca" aria-hidden="true"></span>
+          <span class="logo-texto">The Chosen<small>Comunidad</small></span>
+        </a>
+        <p>Una comunidad inspirada en la historia de The Chosen.</p>
+      </div>
+      <nav aria-label="Navegación secundaria">
+        <h2 class="footer-titulo">Navegación</h2>
+        <ul class="footer-lista">
+          <li><a href="registro.html">Registro</a></li>
+          <li><a href="login.html">Iniciar sesión</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-titulo">Redes sociales</h2>
+        <ul class="redes-sociales">
+          <li><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></li>
+          <li><a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+          <li><a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a></li>
+          <li><a href="#" aria-label="X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="contenedor copyright">
+      <p>© 2026 The Chosen · Proyecto educativo.</p>
+      <p>Datos tratados conforme al RGPD y la LOPDGDD.</p>
+    </div>
+  </footer>
+
+  <a class="ir-arriba" href="#main" aria-label="Volver arriba"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>
